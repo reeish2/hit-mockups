@@ -2,6 +2,22 @@
 // לוגו לקוח: כתובת ויחס רוחב-גובה. הגודל מחושב לפי שטח, כדי שכולם ייראו באותו משקל.
 const L={1:["images/clients/nta.webp",1.78],2:["images/clients/mdclone.webp",6.75],3:["images/clients/checkpoint.webp",4.67],4:["images/clients/jfrog.webp",1.03],5:["images/clients/cognyte.webp",3.89],6:["images/clients/justice.webp",0.8],7:["images/clients/drs-rada.webp",11.84],8:["images/clients/amdocs.webp",4.6],9:["images/clients/inbal.webp",3.84],10:["images/clients/orbia.webp",2.59],11:["images/clients/mindspace.webp",4.79],12:["images/clients/stratasys.webp",3.31],13:["images/clients/tidhar.webp",3.92],15:["images/clients/hapoalim.webp",5.89]};L[14]=L[5];
 const logo=(n,A,W,H,alt="")=>{const[u,r]=L[n],w=Math.min(Math.sqrt(A*r),W,H*r);return`<img src="${u}" alt="${alt}" width="${Math.round(w)}" height="${Math.round(w/r)}">`};
+// חברי הצוותים, לפי סדר הא״ב. בלי ראשי צוותים ובלי פרטי קשר.
+const M={1:"אורי אהרוני, טל מתניה, יסמין גרינהולץ, מיקה הדני, עומר ברזילי",
+2:"אור לנציאנו, לירז יחזקאל, מור בונפאד, עדי ביבי",
+3:"איתי וובר, בר בולנדי, ליאל סטרשינסקי, מיקה אשכנזי, רותם פולברש",
+4:"אושר סימן טוב, אלה צדקה, גיל לחיאני, שיראל בידוש, שירה זקהיים ביריוקוב",
+5:"דן כהן, דניאל פיינשטיין, פרל ביתן, רגינה אברהם, רומי מילר",
+6:"אורי חמדי, אושר מיכאלי, אלינה חזנוב, כליל בן יהודה, לאון זלויצקי",
+7:"גל גרוסמן, ירדן דניאל יוהנה, נורית שרון, שני מיטל יצחקוב",
+8:"יעל גוליגר, יעל עיני, לירון דוידוב, ניצן בר",
+9:"בר כהן, לינוי קחלון, לינור ביטון, ליעד שאבי, נועם טואטי",
+10:"אורי שריקי, אלכסנדרה גולדפרב, יובל קצב, עדן בן דוד, תמר יחיאלי",
+11:"אלסיד מורנו, בנימין גולן, רותם דורי, שי קלדרון, שיר יוסף",
+12:"אופיר אמיר, אילן קמינקר, נופר אטדגי, פז מדבייר, רעות בראל",
+13:"אביה מזרחי, ירין לב ארי, מאי עזר, שחר פריד",
+14:"יובל פנחס, מעין כותני, סתיו לאק, עמר לנדאו",
+15:"הלן סיימון, נוי אמזלג, עמית בירן פגץ, שיר רוטשילד"};
 const T=[
 {n:6,name:"SWIFT",logo:"images/teams/swift.webp",client:"משרד המשפטים",
  title:"מצפן הקריירה שלי",long:"כלי לתכנון קריירה למשפטנים במשרד. מי שכבר יש לו יעד בונה תוכנית התפתחות, ומי שעוד לא בחר מגלה תפקידים על המפה. לקראת מכרז מתרגלים מול סימולטור ועדה.",url:"https://matzpen-hakariera.netlify.app/",
@@ -21,7 +37,9 @@ const T=[
  title:"InstaNyte",long:"מיקרו-למידה בהשראת אינסטגרם לעובדי ה-Post Sale. סטוריז ופוסטים אינטראקטיביים מפתחים שימוש יעיל, בטוח וביקורתי ב-AI יוצר. שאלון פתיחה מתאים לכל לומד את הרמה, והמנהלים מקבלים כלים שעוזרים בהטמעה.",
  shots:[["images/screens/curiolabs-1.webp","הפיד, הסטורי והאזור האישי של InstaNyte"],["images/screens/curiolabs-2.webp","התאמת רמת התוכן לכל לומד"],["images/screens/curiolabs-3.webp","התצוגה של המנהל"]]},
 {n:7,name:"MindShift",logo:"images/teams/mindshift.webp",client:"DRS RADA Technologies"},{n:8,name:"המפתחות ללמידה חכמה",logo:"images/teams/hamaftehot.webp",client:"אמדוקס"},
-{n:9,name:"Vinci",logo:"images/teams/vinci.webp",client:"ענבל",desc:"מחולל משחקי למידה."},{n:11,name:"L.D Solution",logo:"images/teams/ld-solution.webp",client:"מיינדספייס"},{n:12,name:"SyncFive",logo:"images/teams/syncfive.webp",client:"סטרטסיס"},
+{n:9,name:"Vinci",logo:"images/teams/vinci.webp",client:"ענבל",desc:"מחולל משחקי למידה."},{n:11,name:"L.D Solution",logo:"images/teams/ld-solution.webp",client:"מיינדספייס",
+ long:"כלי לבניית קליטה אישית לעובד חדש. המנהלת מספרת בשיחה על התפקיד והאתר, ומקבלת לוח מפגשים לחודש הראשון, לפי מה שהעובד כבר מכיר. לעובד יש עמוד משלו, עם פרטי היום הראשון, הלוח והצוות.",url:"https://mindspace-onboarding-hit-demo.clayebony.chatgpt.site/",
+ shots:[["images/screens/ldsolution-1.webp","מסך הפתיחה של השיחה עם המנהלת"],["images/screens/ldsolution-2.webp","לוח הקליטה לשבוע הראשון"],["images/screens/ldsolution-3.webp","העמוד האישי של העובד החדש"]]},{n:12,name:"SyncFive",logo:"images/teams/syncfive.webp",client:"סטרטסיס"},
 {n:13,name:"EduSense",logo:"images/teams/edusense.webp",client:"תדהר",
  title:"תחקירגע",long:"מחולל שהופך תחקיר אירוע ליחידת למידה קצרה. ממלאים שלב אחר שלב, רואים תצוגה מקדימה בנייד, ומייצאים את היחידה לקמפוס הלמידה של הארגון.",
  shots:[["images/screens/edusense-1.webp","ספריית יחידות הלמידה"],["images/screens/edusense-2.webp","בניית הסיטואציה, עם תצוגה מקדימה בנייד"],["images/screens/edusense-3.webp","תצוגה מקדימה וייצוא"]]},{n:14,name:"Elevate",logo:"images/teams/elevate.webp",client:"קוגנייט"},{n:15,name:"Instinct",logo:"images/teams/instinct.webp",client:"בנק הפועלים"}];
@@ -53,6 +71,7 @@ function show(i,focus){
  $('big').innerHTML=s?`<div id="main">${main(s[0])}</div><div class="th">${s.map(([u,a],k)=>`<button type="button" data-t="${k}" aria-pressed="${!k}" aria-label="${esc(a)}"><img src="${u}" alt=""></button>`).join('')}</div>`
  :`${bar(t.name)}<div class="soon"><div class="pic"><img src="${t.logo}" alt="הלוגו של ${esc(t.name)}"></div><b>המוקאפ בדרך</b></div>`;
  $('txt').innerHTML=`${bar(`צוות ${t.n}`)}<div class="body"><div class="pair">${s?`<span class="mark">${mark(t)}</span><b aria-hidden="true">×</b>`:''}${cl(t,1)}</div><h3>${esc(title)}</h3><p class="by">${t.title?esc(t.name)+' ':''}עבור ${esc(t.client)}</p>${t.long||t.desc?`<p>${esc(t.long||t.desc)}</p>`:''}
+<p class="mem"><b>חברי הצוות:</b> ${M[t.n].split(', ').map(n=>`<span>${esc(n)}</span>`).join(', ')}</p>
 ${t.url?`<a class="go" href="${t.url}" target="_blank" rel="noopener">לפתיחת המוקאפ</a>`:''}
 <div class="nav"><button type="button" data-go="1">הצוות הבא</button><button type="button" data-go="-1">הקודם</button></div></div>`;
  // חלון שנגרר למטה וקיבל תוכן ארוך יותר חוזר לתוך שולחן העבודה.
