@@ -9,6 +9,7 @@
 - `index.html`: מבנה העמוד
 - `css/style.css`: העיצוב
 - `js/app.js`: נתוני הצוותים (המערך `T`) וההתנהגות
+- `mockups`: מוקאפים שהצוותים שלחו כקובץ HTML ומתארחים באתר עצמו
 - `images/teams`: לוגואים של הצוותים, `images/clients`: לוגואים של הלקוחות, `images/screens`: מסכי המוקאפים
 - `netlify.toml`: כותרות אבטחה לפריסה ב-Netlify
 
