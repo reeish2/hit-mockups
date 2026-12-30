@@ -77,7 +77,7 @@ h1{font-size:clamp(76px,10.4vw,160px);line-height:.84}
 .track{display:flex;width:max-content;align-items:center;animation:run 48s linear infinite}
 .logos:hover .track,.logos.paused .track{animation-play-state:paused}
 .lg{display:flex;align-items:center;gap:8px;height:52px;margin-inline:22px;flex:none;direction:rtl}
-.lg b{font-size:14px;line-height:1.1;width:min-content}.lg img{height:auto;max-width:none}
+.lg img{height:auto;max-width:none}
 @keyframes run{to{transform:translateX(-50%)}}
 
 /* work dialog */

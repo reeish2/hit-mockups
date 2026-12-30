@@ -1,6 +1,6 @@
 {
 // לוגו לקוח: כתובת ויחס רוחב-גובה. הגודל מחושב לפי שטח, כדי שכולם ייראו באותו משקל.
-const L={1:["images/clients/nta.webp",1.78],2:["images/clients/mdclone.webp",6.75],3:["images/clients/checkpoint.webp",4.67],4:["images/clients/jfrog.webp",1.03],5:["images/clients/cognyte.webp",3.89],6:["images/clients/justice.webp",0.8],7:["images/clients/drs-rada.webp",11.84],8:["images/clients/amdocs.webp",4.6],9:["images/clients/inbal.webp",3.84],10:["images/clients/orbia.webp",2.59],11:["images/clients/mindspace.webp",4.79],12:["images/clients/stratasys.webp",3.31],13:["images/clients/tidhar.webp",3.92],15:["images/clients/hapoalim.webp",5.89]};L[14]=L[5];
+const L={1:["images/clients/nta.webp",1.78],2:["images/clients/mdclone.webp",6.75],3:["images/clients/checkpoint.webp",4.67],4:["images/clients/jfrog.webp",1.03],5:["images/clients/cognyte.webp",3.89],6:["images/clients/justice.webp",4.01],7:["images/clients/drs-rada.webp",11.84],8:["images/clients/amdocs.webp",4.6],9:["images/clients/inbal.webp",3.84],10:["images/clients/orbia.webp",2.59],11:["images/clients/mindspace.webp",4.79],12:["images/clients/stratasys.webp",3.31],13:["images/clients/tidhar.webp",3.92],15:["images/clients/hapoalim.webp",5.89]};L[14]=L[5];
 const logo=(n,A,W,H,alt="")=>{const[u,r]=L[n],w=Math.min(Math.sqrt(A*r),W,H*r);return`<img src="${u}" alt="${alt}" width="${Math.round(w)}" height="${Math.round(w/r)}">`};
 // חברי הצוותים, לפי סדר הא״ב. בלי ראשי צוותים ובלי פרטי קשר.
 const M={1:"אורי אהרוני, טל מתניה, יסמין גרינהולץ, מיקה הדני, עומר ברזלי",
@@ -62,10 +62,10 @@ const T=[
  shots:[["images/screens/instinct-1.webp","ההמלצות של KIT לתחילת היום"],["images/screens/instinct-2.webp","ההכנה לפגישה בכרטיס הלקוח"],["images/screens/instinct-3.webp","תיעוד קצר אחרי הפגישה"]]}];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mark=t=>`<img src="${t.logo}" alt="הלוגו של ${esc(t.name)}">`;
-const cl=(t,big)=>`<span class="cl${L[t.n][1]>9?' wide':''}">${L[t.n][1]>9?logo(t.n,9e9,236,46,esc(t.client)):big?logo(t.n,4100,128,56,esc(t.client)):logo(t.n,3000,116,46,t.n===6?'':esc(t.client))}${t.n===6&&!big?'<b>משרד המשפטים</b>':''}</span>`;
+const cl=(t,big)=>`<span class="cl${L[t.n][1]>9?' wide':''}">${L[t.n][1]>9?logo(t.n,9e9,236,46,esc(t.client)):big?logo(t.n,4100,128,56,esc(t.client)):logo(t.n,3000,116,46,esc(t.client))}</span>`;
 const byN=[...T].sort((a,b)=>a.n-b.n);
 // הפס הנע: כל לקוח פעם אחת (צוות 14 עובד עם אותו לקוח כמו צוות 5), ועותק שני כדי שהתנועה תהיה רציפה.
-const row=c=>byN.filter(t=>t.n!==14).map(t=>`<span class="lg ${c}">${logo(t.n,2900,L[t.n][1]>9?180:122,44)}${t.n===6?'<b>משרד המשפטים</b>':''}</span>`).join('');
+const row=c=>byN.filter(t=>t.n!==14).map(t=>`<span class="lg ${c}">${logo(t.n,2900,L[t.n][1]>9?180:122,44)}</span>`).join('');
 $('track').innerHTML=row('')+row('dup');
 $('logos').setAttribute('aria-label','הארגונים שהצוותים עבדו איתם: '+[...new Set(byN.map(t=>t.client))].join(', '));
 $('pause').addEventListener('click',()=>{const p=$('logos').classList.toggle('paused');$('pause').textContent=p?'הפעלה':'עצירה';$('pause').setAttribute('aria-label',$('pause').textContent+' של תנועת הלוגואים')});
