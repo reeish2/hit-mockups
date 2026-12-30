@@ -1,6 +1,6 @@
 {
 // לוגו לקוח: כתובת ויחס רוחב-גובה. הגודל מחושב לפי שטח, כדי שכולם ייראו באותו משקל.
-const L={1:["images/clients/nta.webp",1.78],2:["images/clients/mdclone.webp",6.75],3:["images/clients/checkpoint.webp",4.67],4:["images/clients/jfrog.webp",1.03],5:["images/clients/cognyte.webp",3.89],6:["images/clients/justice.webp",4.01],7:["images/clients/drs-rada.webp",11.84],8:["images/clients/amdocs.webp",4.6],9:["images/clients/inbal.webp",3.84],10:["images/clients/orbia.webp",2.59],11:["images/clients/mindspace.webp",4.79],12:["images/clients/stratasys.webp",3.31],13:["images/clients/tidhar.webp",3.92],15:["images/clients/hapoalim.webp",5.89]};L[14]=L[5];
+const L={1:["images/clients/nta.webp",1.78],2:["images/clients/mdclone.webp",6.75],3:["images/clients/checkpoint.webp",4.67],4:["images/clients/jfrog.webp",1.03],5:["images/clients/cognyte.webp",3.89],6:["images/clients/justice.webp?v=2",4.01],7:["images/clients/drs-rada.webp",11.84],8:["images/clients/amdocs.webp",4.6],9:["images/clients/inbal.webp",3.84],10:["images/clients/orbia.webp",2.59],11:["images/clients/mindspace.webp",4.79],12:["images/clients/stratasys.webp",3.31],13:["images/clients/tidhar.webp",3.92],15:["images/clients/hapoalim.webp",5.89]};L[14]=L[5];
 const logo=(n,A,W,H,alt="")=>{const[u,r]=L[n],w=Math.min(Math.sqrt(A*r),W,H*r);return`<img src="${u}" alt="${alt}" width="${Math.round(w)}" height="${Math.round(w/r)}">`};
 // חברי הצוותים, לפי סדר הא״ב. בלי ראשי צוותים ובלי פרטי קשר.
 const M={1:"אורי אהרוני, טל מתניה, יסמין גרינהולץ, מיקה הדני, עומר ברזלי",
