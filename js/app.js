@@ -72,21 +72,20 @@ const byN=[...T].sort((a,b)=>a.n-b.n);
 const row=c=>byN.filter(t=>t.n!==14).map(t=>`<span class="lg ${c}">${logo(t.n,2900,L[t.n][1]>9?180:122,44)}</span>`).join('');
 $('track').innerHTML=row('')+row('dup');
 $('logos').setAttribute('aria-label','הארגונים שהצוותים עבדו איתם: '+[...new Set(byN.map(t=>t.client))].join(', '));
-$('pause').addEventListener('click',()=>{const p=$('logos').classList.toggle('paused');$('pause').textContent=p?'הפעלה':'עצירה';$('pause').setAttribute('aria-label',$('pause').textContent+' של תנועת הלוגואים')});
 // בפתיח: שלושה צוותים אקראיים בכל כניסה, במיקום אקראי, כדי שאף צוות לא יקבל בכורה.
 const mix=byN.filter(t=>t.shots).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 $('stage').innerHTML=['w1','w2','w3'].map((c,i)=>mix[i]?`<span class="win ${c}"><img src="${mix[i].shots[0][0]}" alt=""></span>`:'').join('');
 // שולחן עבודה אחד לכל הצוותים: אותם חלונות ואותו פורמט. הצוות הראשון שנפתח נבחר באקראי בכל כניסה.
 // בלי הוורוד החזק: הוא הצבע של הפתיח והתחתית, והרקע של הפרויקט צריך להיבדל מהם.
 const [Y,U,O,H]=['#ffbf57','#a9cdf4','#ff8f73','#ffd3df'],C=[Y,H,U,O,H,U,Y,H,U,O,Y,H,U,Y,O];
-let cur=0;
+let cur=0,pic=0;
 $('list').innerHTML=byN.map((t,i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="view" data-i="${i}" aria-label="צוות ${t.n}: ${esc(t.name)}">${t.n}<small>${esc(t.name)}</small></button>`).join('');
 const bar=s=>`<div class="bar"><span>${esc(s)}</span></div>`;
 const main=([u,a])=>`${bar(a)}<button type="button" class="zoom" data-z="${u}" aria-label="הגדלה: ${esc(a)}"><img src="${u}" alt="${esc(a)}"></button>`;
 const pop=e=>{e.classList.remove('new');void e.offsetWidth;e.classList.add('new')};
 function show(i,focus){
  cur=(i+byN.length)%byN.length;const t=byN[cur],s=t.shots,title=t.title||t.name;
- $('show').style.setProperty('--c',C[cur]);
+ pic=0;$('show').style.setProperty('--c',C[cur]);
  [...$('list').children].forEach((b,k)=>{b.setAttribute('aria-selected',k===cur);b.tabIndex=k===cur?0:-1});
  if(focus)$('list').children[cur].focus({preventScroll:true});
  $('view').setAttribute('aria-labelledby','tab'+cur);
@@ -95,46 +94,39 @@ function show(i,focus){
  $('txt').innerHTML=`${bar(`צוות ${t.n}`)}<div class="body"><div class="pair">${s?`<span class="mark">${mark(t)}</span><b aria-hidden="true">×</b>`:''}${cl(t,1)}</div><h3>${esc(title)}</h3><p class="by">${t.title?esc(t.name)+' ':''}עבור ${esc(t.client)}</p>${t.long||t.desc?`<p>${esc(t.long||t.desc)}</p>`:''}
 <p class="mem"><b>חברי הצוות:</b> ${M[t.n].split(', ').map(n=>`<span>${esc(n)}</span>`).join(', ')}</p>
 ${t.url?`<a class="go" href="${t.url}" target="_blank" rel="noopener">לפתיחת המוקאפ</a>`:''}
-<div class="nav"><button type="button" data-go="1">הצוות הבא</button><button type="button" data-go="-1">הקודם</button></div></div>`;
- // חלון שנגרר למטה וקיבל תוכן ארוך יותר חוזר לתוך שולחן העבודה.
- for(const w of[$('big'),$('txt')])if(+w.dataset.y){
-  const o=w.getBoundingClientRect().bottom+12-$('show').getBoundingClientRect().bottom;
-  if(o>0){w.dataset.y-=o;w.style.translate=`${w.dataset.x}px ${w.dataset.y}px`}}
+<div class="nav"><button type="button" data-go="-1">הקודם</button><button type="button" data-go="1">הצוות הבא</button></div></div>`;
  pop($('big'));pop($('txt'));
 }
+// המסך שמוצג בחלון. בתצוגה המוגדלת החיצים מחליפים גם אותו, כך שבסגירה נשארים על אותה תמונה.
+function shot(k){
+ const s=byN[cur].shots;pic=(k+s.length)%s.length;$('main').innerHTML=main(s[pic]);
+ document.querySelectorAll('[data-t]').forEach((b,i)=>b.setAttribute('aria-pressed',i===pic))}
+function zoom(k){shot(k);[$('lbi').src,$('lbi').alt]=byN[cur].shots[pic];$('pan').scrollTo(0,0)}
 // עד שכל המוקאפים יעלו, הפתיחה האקראית היא מבין הצוותים שכבר יש להם מוקאפ.
 show(byN.indexOf(mix[0]||byN[0]));
 document.addEventListener('click',e=>{
  const q=x=>e.target.closest(x),z=q('[data-z]'),i=q('[data-i]'),g=q('[data-go]'),t=q('[data-t]');
- if(z){$('lbi').src=z.dataset.z;$('lbi').alt=z.firstElementChild.alt;$('lb').showModal();$('pan').scrollTo(0,0)}
+ if(z){$('lb').showModal();zoom(pic)}
+ else if(q('#lbn'))zoom(pic+1);
+ else if(q('#lbp'))zoom(pic-1);
  else if(i)show(+i.dataset.i);
  else if(g){const d=g.dataset.go;show(cur+ +d);document.querySelector(`[data-go="${d}"]`).focus({preventScroll:true});
   // בטלפון הכפתור נמצא מתחת למוקאפ, אז חוזרים לסרגל המספרים כדי לראות שהצוות התחלף.
   if(matchMedia('(max-width:820px)').matches&&$('list').getBoundingClientRect().top<0)$('list').scrollIntoView()}
- else if(t){$('main').innerHTML=main(byN[cur].shots[t.dataset.t]);t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+ else if(t)shot(+t.dataset.t);
  else if(q('#lbx')||e.target===$('lb')||(e.target===$('lbi')&&$('pan').scrollWidth<=$('pan').clientWidth))$('lb').close();
 });
+$('lb').addEventListener('keydown',e=>{
+ // כשהתמונה רחבה מהמסך, החיצים במקלדת גוללים אותה.
+ const d={ArrowLeft:1,ArrowRight:-1}[e.key];
+ if(d&&$('pan').scrollWidth<=$('pan').clientWidth){e.preventDefault();zoom(pic+d)}});
+$('lb').addEventListener('close',()=>document.querySelector('[data-z]').focus({preventScroll:true}));
 $('list').addEventListener('keydown',e=>{
  // במסכים צרים הסרגל יושב בכמה שורות, ולמעלה ולמטה עוברים ביניהן.
  const c=getComputedStyle($('list')).gridTemplateColumns.split(' ').length,last=byN.length-1;
  const to={ArrowLeft:cur+1,ArrowRight:cur-1,ArrowDown:cur+c>last?cur:cur+c,ArrowUp:cur-c<0?cur:cur-c,Home:0,End:last}[e.key];
  if(to!==undefined){e.preventDefault();show(to,1)}});
-// גרירת חלונות במחשב: אוחזים בפס העליון. החלון לא יוצא מגבולות שולחן העבודה.
-const wide=matchMedia('(min-width:1001px)');let top=2,drag=null;
-$('view').addEventListener('pointerdown',e=>{
- const w=e.target.closest('.win');if(!w||!wide.matches)return;
- w.style.zIndex=++top;
- if(e.button||!e.target.closest('.bar'))return;
- const r=w.getBoundingClientRect(),d=$('show').getBoundingClientRect(),[x,y]=[+w.dataset.x||0,+w.dataset.y||0];
- drag={w,x,y,px:e.clientX,py:e.clientY,a:[d.left-r.left,d.right-r.right-12],b:[d.top-r.top,d.bottom-r.bottom-12]};
- w.setPointerCapture(e.pointerId);w.classList.add('drag')});
-$('view').addEventListener('pointermove',e=>{
- if(!drag)return;const f=(v,[a,b])=>Math.max(a,Math.min(b,v)),{w}=drag;
- w.dataset.x=drag.x+f(e.clientX-drag.px,drag.a);w.dataset.y=drag.y+f(e.clientY-drag.py,drag.b);
- w.style.translate=`${w.dataset.x}px ${w.dataset.y}px`});
-for(const n of['pointerup','pointercancel'])$('view').addEventListener(n,()=>{if(drag){drag.w.classList.remove('drag');drag=null}});
-addEventListener('resize',()=>['big','txt'].forEach(i=>{const w=$(i);w.style.translate='';w.dataset.x=w.dataset.y=0}));
-let sx=0,sy=0,sw=0;
-$('view').addEventListener('touchstart',e=>{sw=!(wide.matches&&e.target.closest('.bar'));sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-$('view').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(sw&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))show(cur+(dx>0?1:-1))},{passive:true});
+let sx=0,sy=0;
+$('view').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('view').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))show(cur+(dx>0?1:-1))},{passive:true});
 }
